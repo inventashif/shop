@@ -20,6 +20,11 @@ module.exports = {
         padding: "padding-top padding-right padding-bottom padding-left",
       },
       colors: {
+        ink: "#14243b",
+        linen: "#faf8f3",
+        brass: "#885e2b",
+        champagne: "#e9c998",
+        rule: "#dfdcd3",
         grey: {
           0: "#FFFFFF",
           5: "#F9FAFB",
@@ -58,6 +63,7 @@ module.exports = {
         "3xl": "2rem",
       },
       fontFamily: {
+        display: ["Georgia", "Cambria", "Times New Roman", "serif"],
         sans: [
           "Inter",
           "-apple-system",

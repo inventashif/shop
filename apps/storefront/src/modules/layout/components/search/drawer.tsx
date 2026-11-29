@@ -27,7 +27,7 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
         </Transition.Child>
 
         <div className="fixed inset-0 overflow-hidden">
-          <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
+          <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full">
             <Transition.Child
               as={Fragment}
               enter="transform transition ease-in-out duration-300"
@@ -42,15 +42,15 @@ const SearchDrawer = ({ isOpen, close, children }: SearchDrawerProps) => {
                 data-testid="search-drawer"
               >
                 <div className="flex h-full flex-col border-l border-ui-border-base bg-ui-bg-base shadow-elevation-modal">
-                  <div className="flex items-center justify-between border-b border-ui-border-base px-4 py-3">
-                    <Dialog.Title className="text-large-semi text-ui-fg-base">
-                      Search
+                  <div className="flex items-center justify-between bg-ink px-5 py-3 text-white">
+                    <Dialog.Title className="font-display text-2xl">
+                      Search the shop
                     </Dialog.Title>
                     <button
                       type="button"
                       onClick={close}
                       aria-label="Close search"
-                      className="text-ui-fg-muted hover:text-ui-fg-base"
+                      className="inline-grid h-11 w-11 place-items-center hover:text-champagne"
                       data-testid="close-search-drawer"
                     >
                       <XMark />

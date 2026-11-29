@@ -2,6 +2,27 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
+@layer base {
+  html[data-mode="light"] {
+    --fg-base: theme("colors.ink");
+    --fg-subtle: #475466;
+    --fg-muted: #626c78;
+    --fg-interactive: theme("colors.brass");
+    --fg-interactive-hover: #68431e;
+    --border-base: theme("colors.rule");
+    --border-interactive: theme("colors.brass");
+  }
+
+  body {
+    @apply bg-linen text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #a66d27;
+    outline-offset: 3px;
+  }
+}
+
 @layer utilities {
   /* Chrome, Safari and Opera */
   .no-scrollbar::-webkit-scrollbar {
@@ -50,19 +71,82 @@
 }
 
 @layer components {
+  .content-container {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-7 small:px-10 large:px-14;
+  }
+
+  .eyebrow {
+    @apply text-[0.6875rem] leading-4 font-semibold uppercase tracking-[0.18em] text-brass;
+  }
+
+  .display-title {
+    @apply break-words font-display font-normal leading-[1.08] tracking-[-0.035em] text-ink;
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
+  }
+
+  .edit-hero {
+    background: radial-gradient(ellipse at 85% 12%, #2e4260, transparent 68%), #122136;
+  }
+
+  .shop-grid {
+    @apply grid w-full grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 sm:gap-5 medium:grid-cols-4;
+  }
+
+  .catalog-heading {
+    @apply mb-5 border-b border-rule py-6 small:mb-7 small:py-9;
+  }
+
   .shop-card {
-    @apply block h-full rounded-2xl border bg-white p-2 small:p-3;
-    border-color: #e6dcd8;
+    @apply block h-full overflow-hidden rounded-lg border border-rule bg-white motion-safe:transition-shadow;
   }
 
   .shop-card:hover,
   .shop-card:focus-visible {
-    border-color: #996c86;
-    box-shadow: 0 4px 16px rgba(67, 37, 61, 0.08);
+    border-color: #b2a48e;
+    box-shadow: 0 6px 18px rgb(20 36 59 / 8%);
   }
 
-  .content-container {
-    @apply max-w-[1440px] w-full mx-auto px-6;
+  .shop-card-copy {
+    @apply flex flex-col gap-3 p-3 sm:p-4;
+  }
+
+  .filter-panel {
+    @apply mb-4 w-full shrink-0 self-start rounded-lg border border-rule bg-white small:mb-0 small:w-56;
+  }
+
+  .nav-action {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-sm font-medium text-ink hover:text-brass;
+  }
+
+  .footer-link {
+    @apply inline-block py-1.5 hover:text-white hover:underline hover:underline-offset-4;
+  }
+
+  @media (max-width: 1023px) {
+    .cart-items,
+    .cart-items tbody {
+      display: block;
+    }
+
+    .cart-items tbody tr {
+      display: grid;
+      grid-template-columns: 3rem minmax(0, 1fr) auto;
+      gap: 0.5rem 0.75rem;
+      padding-block: 1rem;
+    }
+
+    .cart-items td {
+      width: auto;
+      padding: 0;
+    }
+
+    .cart-items td:first-child {
+      grid-row: span 2;
+    }
+
+    .cart-items td:nth-child(2) {
+      grid-column: span 2;
+    }
   }
 
   .contrast-btn {

@@ -2,6 +2,8 @@ import { Metadata } from "next"
 
 import FeaturedProducts from "@modules/home/components/featured-products"
 import Hero from "@modules/home/components/hero"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { listCategories } from "@lib/data/categories"
 import { listCollections } from "@lib/data/collections"
 import { getRegion, listRegions } from "@lib/data/regions"
 import { toJsonLd } from "@lib/util/product-structured-data"
@@ -43,11 +45,12 @@ export default async function Home(props: {
 
   const { countryCode } = params
 
-  const region = await getRegion(countryCode)
-
-  const { collections } = await listCollections({
-    fields: "id, handle, title",
-  })
+  const [region, { collections }, categories] = await Promise.all([
+    getRegion(countryCode),
+    listCollections({ fields: "id, handle, title" }),
+    listCategories({ fields: "id,name,handle,parent_category_id" }),
+  ])
+  const departments = categories.filter((category) => !category.parent_category_id)
 
   if (!collections || !region) {
     return null
@@ -88,8 +91,24 @@ export default async function Home(props: {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
       />
-      <Hero />
-      <div className="bg-[#fffcf8]">
+      <Hero hasCategories={departments.length > 0} />
+      {departments.length > 0 && (
+        <nav id="departments" aria-label="Shop by category" className="scroll-mt-20 border-b border-rule bg-white">
+          <div className="content-container flex flex-col gap-x-8 gap-y-2 py-3 md:flex-row md:items-center">
+            <p className="eyebrow shrink-0">Shop by category</p>
+            <ul className="flex min-w-0 items-center gap-2 overflow-x-auto pb-1 md:flex-wrap md:pb-0">
+              {departments.map(({ id, handle, name }) => (
+                <li key={id} className="shrink-0">
+                  <LocalizedClientLink href={`/categories/${handle}`} className="inline-flex min-h-11 items-center rounded-full border border-rule px-4 text-sm text-ink hover:border-brass hover:bg-linen focus-visible:outline-offset-[-3px]">
+                    {name}
+                  </LocalizedClientLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      )}
+      <div>
         <ul className="flex flex-col gap-x-6">
           <FeaturedProducts collections={collections} region={region} />
         </ul>

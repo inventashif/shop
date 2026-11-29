@@ -205,7 +205,7 @@ export default function ProductActions({
               !isValidVariant
             }
             variant="primary"
-            className="w-full h-10"
+            className="mt-2 w-full min-h-12"
             isLoading={isAdding}
             data-testid="add-product-button"
           >

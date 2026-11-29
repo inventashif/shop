@@ -8,6 +8,7 @@ import {
   parseOptionValueIds,
 } from "@lib/util/product-option-filters"
 import OptionsPicker from "./options-picker"
+import FilterPanel from "../filter-panel"
 import SortProducts, { SortOptions } from "./sort-products"
 
 type RefinementListProps = {
@@ -64,7 +65,7 @@ const RefinementList = ({
     })
 
   return (
-    <div className="flex flex-col gap-12 py-4 mb-8 small:px-0 pl-6 small:min-w-[250px] small:ml-[1.675rem]">
+    <FilterPanel title={hideOptionsPicker ? "Sort products" : "Filter & sort"}>
       <SortProducts
         sortBy={sortBy}
         setQueryParams={setQueryParams}
@@ -76,7 +77,7 @@ const RefinementList = ({
           setOptionValueIds={setOptionValueIds}
         />
       )}
-    </div>
+    </FilterPanel>
   )
 }
 

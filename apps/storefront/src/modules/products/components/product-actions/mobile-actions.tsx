@@ -70,14 +70,13 @@ const MobileActions: React.FC<MobileActionsProps> = ({
           leaveTo="opacity-0"
         >
           <div
-            className="bg-white flex flex-col gap-y-3 justify-center items-center text-large-regular p-4 h-full w-full border-t border-gray-200"
+            className="flex h-full w-full flex-col gap-y-2 border-t border-rule bg-white px-4 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))]"
             data-testid="mobile-actions"
           >
-            <div className="flex items-center gap-x-2">
-              <span data-testid="mobile-title">{product.title}</span>
-              <span>—</span>
+            <div className="flex w-full items-baseline justify-between gap-x-3 text-sm">
+              <span className="min-w-0 truncate" data-testid="mobile-title">{product.title}</span>
               {selectedPrice ? (
-                <div className="flex items-end gap-x-2 text-ui-fg-base">
+                <div className="flex shrink-0 items-end gap-x-2 font-semibold text-ink">
                   {selectedPrice.price_type === "sale" && (
                     <p>
                       <span className="line-through text-small-regular">

@@ -41,8 +41,9 @@ export default async function SearchPage(props: Props) {
     : { response: { products: [], count: 0 } }
 
   return (
-    <div className="content-container py-6" data-testid="search-container">
-      <h1 className="text-2xl-semi mb-6">
+    <div className="content-container min-h-[55vh] py-8 small:py-12" data-testid="search-container">
+      <p className="eyebrow mb-2">Product finder</p>
+      <h1 className="display-title mb-6">
         {query ? `Search results for "${query}"` : "Search"}
       </h1>
       <SearchForm countryCode={countryCode} defaultValue={query} className="mb-8 max-w-xl" />
@@ -57,7 +58,7 @@ export default async function SearchPage(props: Props) {
         </p>
       ) : (
         <ul
-          className="grid grid-cols-2 w-full small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8"
+          className="shop-grid"
           data-testid="search-results"
         >
           {response.products.map((product) => (

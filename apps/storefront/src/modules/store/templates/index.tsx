@@ -12,12 +12,13 @@ const PRODUCT_LIMIT = 12
 
 const StoreTemplate = ({ currencyCode }: { currencyCode: string }) => {
   return (
-    <div className="py-6 content-container" data-testid="category-container">
-      <div className="mb-8 text-2xl-semi">
-        <h1 data-testid="store-page-title">All products</h1>
-      </div>
+    <div className="content-container pb-12" data-testid="category-container">
+      <header className="catalog-heading">
+        <p className="eyebrow mb-2">The catalogue</p>
+        <h1 className="display-title" data-testid="store-page-title">All products</h1>
+      </header>
 
-      <div className="flex flex-col small:flex-row small:items-start">
+      <div className="flex flex-col small:flex-row small:items-start small:gap-x-6">
         <InstantSearch
           indexName={PRODUCT_INDEX_NAME}
           searchClient={searchClient as unknown as SearchClient}

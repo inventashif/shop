@@ -1,12 +1,10 @@
-import { Container } from "@modules/common/components/ui"
-
 const SkeletonProductPreview = () => {
   return (
-    <div className="animate-pulse">
-      <Container className="aspect-[9/16] w-full bg-gray-100 bg-ui-bg-subtle" />
-      <div className="flex justify-between text-base-regular mt-2">
-        <div className="w-2/5 h-6 bg-gray-100"></div>
-        <div className="w-1/5 h-6 bg-gray-100"></div>
+    <div aria-hidden="true" className="overflow-hidden rounded-lg border border-rule bg-white motion-safe:animate-pulse">
+      <div className="aspect-square bg-[#f1efe9]" />
+      <div className="shop-card-copy">
+        <div className="h-10 w-4/5 rounded bg-linen sm:h-12" />
+        <div className="h-5 w-1/3 rounded bg-linen" />
       </div>
     </div>
   )

@@ -1,5 +1,4 @@
-import Image from "next/image"
-
+import Wordmark from "@modules/layout/components/wordmark"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ChevronDown from "@modules/common/icons/chevron-down"
 
@@ -9,8 +8,8 @@ export default function CheckoutLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="w-full bg-white relative small:min-h-screen">
-      <div className="h-16 bg-white border-b ">
+    <div className="relative min-h-screen w-full bg-linen">
+      <div className="h-16 border-b border-rule bg-white">
         <nav className="flex h-full items-center content-container justify-between">
           <LocalizedClientLink
             href="/cart"
@@ -30,22 +29,13 @@ export default function CheckoutLayout({
             className="flex items-center gap-x-2"
             data-testid="store-link"
           >
-            <Image
-              src="/inventashif-mark.webp"
-              alt="Inventashif Store"
-              width={30}
-              height={30}
-              className="h-7 w-7"
-            />
-            <span className="txt-compact-xlarge-plus text-ui-fg-base font-semibold tracking-tight">
-              Inventashif Store
-            </span>
+            <Wordmark className="h-auto w-32 small:w-44" />
           </LocalizedClientLink>
           <div className="flex-1 basis-0" />
         </nav>
       </div>
       <div className="relative" data-testid="checkout-container">{children}</div>
-      <div className="py-4 w-full flex items-center justify-center">
+      <div className="w-full px-4 py-5 text-center">
         <p className="txt-compact-small text-ui-fg-muted">
           Secure checkout · Cash on Delivery available · Inventashif Store
         </p>

@@ -1,5 +1,4 @@
 import { Suspense } from "react"
-import Image from "next/image"
 
 import { listCategories } from "@lib/data/categories"
 import { listLocales } from "@lib/data/locales"
@@ -8,8 +7,10 @@ import { listRegions } from "@lib/data/regions"
 import { StoreRegion } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
+import CartLink from "@modules/layout/components/cart-link"
 import Search from "@modules/layout/components/search"
 import SideMenu from "@modules/layout/components/side-menu"
+import Wordmark from "@modules/layout/components/wordmark"
 
 export default async function Nav() {
   const [regions, locales, currentLocale, categories] = await Promise.all([
@@ -25,64 +26,57 @@ export default async function Nav() {
   ])
 
   return (
-    <div className="sticky top-0 inset-x-0 z-50 group">
-      <header className="relative h-16 mx-auto border-b bg-[#fffcf8] border-[#e6dcd8]">
-        <nav className="content-container txt-xsmall-plus text-ui-fg-subtle flex items-center justify-between w-full h-full text-small-regular">
-          <div className="flex-1 basis-0 h-full flex items-center">
-            <div className="h-full">
-              <SideMenu
-                regions={regions}
-                locales={locales}
-                currentLocale={currentLocale}
-                categories={categories}
-              />
+    <>
+      <div className="bg-ink px-2 py-1.5 text-center text-[0.6875rem] font-medium tracking-wide text-white">
+        <LocalizedClientLink href="/shipping" className="hover:underline">
+          Free shipping across India
+        </LocalizedClientLink>
+        <span aria-hidden="true" className="mx-3 text-champagne">◆</span>
+        Cash on Delivery
+      </div>
+      <header className="sticky inset-x-0 top-0 z-50 h-14 border-b border-rule bg-white small:h-[4.5rem]">
+        <nav aria-label="Main navigation" className="content-container grid h-full grid-cols-[1fr_auto_1fr] items-center text-sm small:grid-cols-[auto_1fr_auto] small:gap-10">
+          <LocalizedClientLink
+            href="/"
+            className="col-start-2 row-start-1 flex min-h-11 items-center small:col-start-1"
+            data-testid="nav-store-link"
+          >
+            <Wordmark className="h-auto w-[6.75rem] xsmall:w-36 small:w-44" />
+          </LocalizedClientLink>
+          <div className="col-start-1 row-start-1 flex h-full items-center gap-x-6 small:col-start-2">
+            <SideMenu
+              regions={regions}
+              locales={locales}
+              currentLocale={currentLocale}
+              categories={categories}
+            />
+            <div className="hidden items-center gap-x-6 small:flex">
+              <LocalizedClientLink href="/store" className="nav-action">Shop all</LocalizedClientLink>
+              {categories.slice(0, 2).map(({ handle, name }) => (
+                <LocalizedClientLink key={handle} href={`/categories/${handle}`} className="nav-action">
+                  {name}
+                </LocalizedClientLink>
+              ))}
             </div>
           </div>
 
-          <div className="flex items-center h-full">
-            <LocalizedClientLink
-              href="/"
-              className="flex items-center gap-x-2"
-              data-testid="nav-store-link"
-            >
-              <Image
-                src="/inventashif-logo.png"
-                alt="Inventashif Store"
-                width={180}
-                height={60}
-                className="h-8 w-auto"
-                priority
-              />
-            </LocalizedClientLink>
-          </div>
-
-          <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-end">
+          <div className="col-start-3 row-start-1 flex h-full items-center justify-end small:gap-x-5">
             <Search />
-            <div className="hidden small:flex items-center gap-x-6 h-full">
+            <div className="hidden h-full items-center small:flex">
               <LocalizedClientLink
-                className="hover:text-ui-fg-base"
+                className="nav-action"
                 href="/account"
                 data-testid="nav-account-link"
               >
                 Account
               </LocalizedClientLink>
             </div>
-            <Suspense
-              fallback={
-                <LocalizedClientLink
-                  className="hover:text-ui-fg-base flex gap-2"
-                  href="/cart"
-                  data-testid="nav-cart-link"
-                >
-                  Cart (0)
-                </LocalizedClientLink>
-              }
-            >
+            <Suspense fallback={<CartLink count={0} />}>
               <CartButton />
             </Suspense>
           </div>
         </nav>
       </header>
-    </div>
+    </>
   )
 }

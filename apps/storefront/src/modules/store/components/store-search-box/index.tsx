@@ -40,7 +40,7 @@ const StoreSearchBox = () => {
   }
 
   return (
-    <div className="mb-6 flex items-center gap-x-3 border-b border-ui-border-base">
+    <div className="mb-5 flex items-center gap-x-3 rounded-lg border border-rule bg-white px-4 focus-within:border-brass">
       <MagnifyingGlass className="shrink-0 text-ui-fg-muted" />
       <input
         type="search"

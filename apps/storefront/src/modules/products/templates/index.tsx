@@ -6,6 +6,7 @@ import ProductOnboardingCta from "@modules/products/components/product-onboardin
 import ProductTabs from "@modules/products/components/product-tabs"
 import RelatedProducts from "@modules/products/components/related-products"
 import ProductInfo from "@modules/products/templates/product-info"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import SkeletonRelatedProducts from "@modules/skeletons/templates/skeleton-related-products"
 import { notFound } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
@@ -28,23 +29,26 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
   return (
     <>
       <div
-        className="content-container  flex flex-col small:flex-row small:items-start py-6 relative"
+        className="content-container pb-8"
         data-testid="product-container"
       >
-        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-6">
-          <ProductInfo product={product} />
-          <ProductTabs product={product} />
-        </div>
-        <div className="block w-full relative">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 py-3 text-xs text-ui-fg-subtle">
+          <LocalizedClientLink href="/store" className="py-1.5 hover:underline">Shop all</LocalizedClientLink>
+          <span aria-hidden="true">/</span>
+          <span>Product details</span>
+        </nav>
+        <div className="grid items-start gap-6 small:grid-cols-[1.05fr_1fr] small:gap-12 large:gap-20">
           <VariantImageGallery product={product} />
-        </div>
-        <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-12">
-          <ProductOnboardingCta />
-          <ProductActions product={product} region={region} />
+          <div className="flex min-w-0 flex-col gap-5 small:py-4">
+            <ProductInfo product={product} />
+            <ProductOnboardingCta />
+            <ProductActions product={product} region={region} />
+            <ProductTabs product={product} />
+          </div>
         </div>
       </div>
       <div
-        className="content-container my-16 small:my-32"
+        className="content-container pb-12 small:pb-16"
         data-testid="related-products-container"
       >
         <Suspense fallback={<SkeletonRelatedProducts />}>
