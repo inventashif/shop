@@ -72,8 +72,8 @@ The fastest way to get started is deploying with [Medusa Cloud](https://cloud.me
 1. Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/medusajs/dtc-starter.git
-cd dtc-starter
+git clone https://github.com/inventashif/shop.git
+cd shop
 pnpm install
 ```
 
