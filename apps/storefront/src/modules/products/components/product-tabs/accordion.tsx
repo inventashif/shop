@@ -53,21 +53,21 @@ const Item: React.FC<AccordionItemProps> = ({
       )}
     >
       <AccordionPrimitive.Header className="px-1">
-        <div className="flex flex-col">
-          <div className="flex w-full items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Text className="text-ui-fg-subtle text-sm">{title}</Text>
-            </div>
-            <AccordionPrimitive.Trigger>
+        <AccordionPrimitive.Trigger className="w-full text-left">
+          <div className="flex flex-col">
+            <div className="flex w-full items-center justify-between">
+              <div className="flex items-center gap-4">
+                <Text className="text-ui-fg-subtle text-sm">{title}</Text>
+              </div>
               {customTrigger || <MorphingTrigger />}
-            </AccordionPrimitive.Trigger>
+            </div>
+            {subtitle && (
+              <Text as="span" className="mt-1 text-sm">
+                {subtitle}
+              </Text>
+            )}
           </div>
-          {subtitle && (
-            <Text as="span" className="mt-1 text-sm">
-              {subtitle}
-            </Text>
-          )}
-        </div>
+        </AccordionPrimitive.Trigger>
       </AccordionPrimitive.Header>
       <AccordionPrimitive.Content
         forceMount={forceMountContent}

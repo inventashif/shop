@@ -4,6 +4,10 @@ import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
 import { getCacheOptions } from "./cookies"
 
+// Collections are fetched live on every render (no-store). Same trap as
+// regions/products/categories: the starter's force-cache froze the
+// collection list at the first deploy, so deleted demo collections kept
+// showing on the homepage and footer even after a redeploy.
 export const retrieveCollection = async (id: string) => {
   const next = {
     ...(await getCacheOptions("collections")),
@@ -14,7 +18,7 @@ export const retrieveCollection = async (id: string) => {
       `/store/collections/${id}`,
       {
         next,
-        cache: "force-cache",
+        cache: "no-store",
       }
     )
     .then(({ collection }) => collection)
@@ -36,7 +40,7 @@ export const listCollections = async (
       {
         query: queryParams,
         next,
-        cache: "force-cache",
+        cache: "no-store",
       }
     )
     .then(({ collections }) => ({ collections, count: collections.length }))
@@ -53,7 +57,7 @@ export const getCollectionByHandle = async (
     .fetch<HttpTypes.StoreCollectionListResponse>(`/store/collections`, {
       query: { handle, fields: "*products" },
       next,
-      cache: "force-cache",
+      cache: "no-store",
     })
     .then(({ collections }) => collections[0] || null)
 }

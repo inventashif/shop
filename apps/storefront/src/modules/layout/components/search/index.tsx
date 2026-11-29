@@ -47,6 +47,19 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
   const isPending = inputValue.trim() !== query.trim()
   const hasResults = Boolean(query.trim()) && items.length > 0
 
+  const popularSearches = [
+    "Keratin",
+    "Perfume",
+    "Jhumka",
+    "Phone cover",
+    "Bedsheet",
+  ]
+
+  const runPopularSearch = (term: string) => {
+    setInputValue(term)
+    refine(term)
+  }
+
   return (
     <>
       <div className="flex items-center gap-x-3 border-b border-ui-border-base px-4">
@@ -68,12 +81,29 @@ const SearchPanel = ({ onNavigate }: { onNavigate: () => void }) => {
 
       <div className="flex-1 overflow-y-auto">
         {!hasInput ? (
-          <Text
-            className="px-4 py-6 text-center text-ui-fg-muted"
-            data-testid="search-empty"
-          >
-            Start typing to search for products.
-          </Text>
+          <div className="px-4 py-6">
+            <Text
+              className="text-center text-ui-fg-muted"
+              data-testid="search-empty"
+            >
+              Start typing to search for products.
+            </Text>
+            <Text className="mt-6 text-center txt-small-plus text-ui-fg-subtle">
+              Popular right now
+            </Text>
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
+              {popularSearches.map((term) => (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => runPopularSearch(term)}
+                  className="rounded-full border border-ui-border-base px-3 py-1.5 text-small-regular text-ui-fg-subtle hover:border-ui-border-interactive hover:text-ui-fg-base"
+                >
+                  {term}
+                </button>
+              ))}
+            </div>
+          </div>
         ) : status === "error" ? (
           <Text
             className="px-4 py-6 text-center text-ui-fg-error"

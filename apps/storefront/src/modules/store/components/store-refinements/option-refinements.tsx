@@ -35,6 +35,13 @@ function groupItems(
     const title = item.label.slice(0, separator)
     const label = item.label.slice(separator + 1)
 
+    // "Variant" is the placeholder option given to single-variant products;
+    // showing it as a filter ("Variant: Standard (11)") reads as an
+    // unfinished template, so keep it out of the list.
+    if (title === "Variant") {
+      continue
+    }
+
     if (!groups.has(title)) {
       groups.set(title, { title, values: [] })
     }

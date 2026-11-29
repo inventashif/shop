@@ -4,6 +4,12 @@ import "styles/globals.css"
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
+  title: "Inventashif Store — Budget picks under ₹500",
+  description:
+    "Budget picks under ₹500, delivered across India. Cash on Delivery available.",
+  icons: {
+    icon: "/favicon.png",
+  },
 }
 
 export default function RootLayout(props: { children: React.ReactNode }) {

@@ -67,7 +67,14 @@ const OptionsPicker = ({
         onValueChange={(values) => setOpenItems(values as string[])}
         className="flex flex-col gap-y-3 pr-6"
       >
-        {options.map((option) => {
+        {options
+          .filter(
+            // "Variant" is the placeholder option given to single-variant
+            // products; showing it as a filter ("Variant: Standard (11)")
+            // reads as an unfinished template, so keep it out of the list.
+            (option) => option.title !== "Variant"
+          )
+          .map((option) => {
           const values =
             option.values
               ?.map((value) => ({

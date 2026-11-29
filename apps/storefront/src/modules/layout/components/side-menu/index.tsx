@@ -23,9 +23,10 @@ type SideMenuProps = {
   regions: HttpTypes.StoreRegion[] | null
   locales: Locale[] | null
   currentLocale: string | null
+  categories?: { name: string; handle: string }[]
 }
 
-const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
+const SideMenu = ({ regions, locales, currentLocale, categories }: SideMenuProps) => {
   const countryToggleState = useToggleState()
   const languageToggleState = useToggleState()
 
@@ -92,6 +93,26 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                         )
                       })}
                     </ul>
+                    {!!categories?.length && (
+                      <div className="mt-10">
+                        <Text className="txt-small-plus text-ui-fg-disabled">
+                          Shop by category
+                        </Text>
+                        <ul className="flex flex-col gap-4 mt-4 items-start justify-start">
+                          {categories.map((c) => (
+                            <li key={c.handle}>
+                              <LocalizedClientLink
+                                href={`/categories/${c.handle}`}
+                                className="text-xl leading-8 hover:text-ui-fg-disabled"
+                                onClick={close}
+                              >
+                                {c.name}
+                              </LocalizedClientLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                     <div className="flex flex-col gap-y-6">
                       {!!locales?.length && (
                         <div
@@ -131,7 +152,7 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
                         />
                       </div>
                       <Text className="flex justify-between txt-compact-small">
-                        © {new Date().getFullYear()} Medusa Store. All rights
+                        © {new Date().getFullYear()} Inventashif Store. All rights
                         reserved.
                       </Text>
                     </div>

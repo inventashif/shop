@@ -5,8 +5,9 @@ import { getRegion } from "@lib/data/regions"
 import StoreTemplate from "@modules/store/templates"
 
 export const metadata: Metadata = {
-  title: "Store",
-  description: "Explore all of our products.",
+  title: "Store | Inventashif Store",
+  description:
+    "Budget picks under ₹500 — phone covers, beauty, fashion, jewellery and home essentials, delivered across India. Cash on Delivery available.",
 }
 
 export default async function StorePage(props: {

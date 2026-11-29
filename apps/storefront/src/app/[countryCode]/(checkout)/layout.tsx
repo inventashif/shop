@@ -1,6 +1,7 @@
+import Image from "next/image"
+
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ChevronDown from "@modules/common/icons/chevron-down"
-import MedusaCTA from "@modules/layout/components/medusa-cta"
 
 export default function CheckoutLayout({
   children,
@@ -26,17 +27,28 @@ export default function CheckoutLayout({
           </LocalizedClientLink>
           <LocalizedClientLink
             href="/"
-            className="txt-compact-xlarge-plus text-ui-fg-subtle hover:text-ui-fg-base uppercase"
+            className="flex items-center gap-x-2"
             data-testid="store-link"
           >
-            Medusa Store
+            <Image
+              src="/inventashif-mark.webp"
+              alt="Inventashif Store"
+              width={30}
+              height={30}
+              className="h-7 w-7"
+            />
+            <span className="txt-compact-xlarge-plus text-ui-fg-base font-semibold tracking-tight">
+              Inventashif Store
+            </span>
           </LocalizedClientLink>
           <div className="flex-1 basis-0" />
         </nav>
       </div>
       <div className="relative" data-testid="checkout-container">{children}</div>
       <div className="py-4 w-full flex items-center justify-center">
-        <MedusaCTA />
+        <p className="txt-compact-small text-ui-fg-muted">
+          Secure checkout · Cash on Delivery available · Inventashif Store
+        </p>
       </div>
     </div>
   )

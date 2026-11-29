@@ -1,6 +1,6 @@
 "use client"
 import { RadioGroup } from "@headlessui/react"
-import { getPaymentInfo, isStripeLike } from "@lib/constants"
+import { getPaymentInfo, isManual, isStripeLike } from "@lib/constants"
 import { initiatePaymentSession } from "@lib/data/cart"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -17,7 +17,7 @@ import {
 } from "@modules/common/components/ui"
 import { HttpTypes } from "@medusajs/types"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 const Payment = ({
   cart,
@@ -109,6 +109,24 @@ const Payment = ({
   useEffect(() => {
     setError(null)
   }, [isOpen])
+
+  // When there is only one payment option, select it automatically so the
+  // customer never faces a disabled "Continue to review" button for a
+  // choice that is already made for them.
+  const autoSelectedPaymentRef = useRef(false)
+  const setPaymentMethodRef = useRef(setPaymentMethod)
+  setPaymentMethodRef.current = setPaymentMethod
+  useEffect(() => {
+    if (
+      isOpen &&
+      !selectedPaymentMethod &&
+      !autoSelectedPaymentRef.current &&
+      availablePaymentMethods?.length === 1
+    ) {
+      autoSelectedPaymentRef.current = true
+      setPaymentMethodRef.current(availablePaymentMethods[0].id)
+    }
+  }, [isOpen, selectedPaymentMethod, availablePaymentMethods])
 
   return (
     <div className="bg-white">
@@ -231,7 +249,11 @@ const Payment = ({
                       <CreditCard />
                     )}
                   </Container>
-                  <Text>Another step will appear</Text>
+                  <Text>
+                    {isManual(activeSession?.provider_id)
+                      ? "Pay in cash on delivery"
+                      : "Another step will appear"}
+                  </Text>
                 </div>
               </div>
             </div>

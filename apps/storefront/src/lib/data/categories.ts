@@ -2,6 +2,11 @@ import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
 import { getCacheOptions } from "./cookies"
 
+// Categories are fetched live on every render (no-store). Same trap as
+// regions/products: the starter's force-cache froze the category list at
+// the first deploy, so deleted demo categories kept showing in the footer
+// even after a redeploy (Vercel's Data Cache survives redeploys and this
+// project has no revalidate webhook).
 export const listCategories = async (query?: Record<string, unknown>) => {
   const next = {
     ...(await getCacheOptions("categories")),
@@ -20,7 +25,7 @@ export const listCategories = async (query?: Record<string, unknown>) => {
           ...query,
         },
         next,
-        cache: "force-cache",
+        cache: "no-store",
       }
     )
     .then(({ product_categories }) => product_categories)
@@ -42,7 +47,7 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
           handle,
         },
         next,
-        cache: "force-cache",
+        cache: "no-store",
       }
     )
     .then(({ product_categories }) => product_categories[0])

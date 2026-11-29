@@ -75,7 +75,9 @@ export const listProducts = async ({
         },
         headers,
         next,
-        cache: "force-cache",
+        // Live fetch: force-cache froze the catalogue at the first deploy,
+        // so newly listed products never appeared (see regions.ts).
+        cache: "no-store",
       }
     )
     .then(({ products, count }) => {

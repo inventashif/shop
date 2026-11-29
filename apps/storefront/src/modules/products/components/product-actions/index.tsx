@@ -182,11 +182,16 @@ export default function ProductActions({
           <ProductPrice product={product} variant={selectedVariant} />
 
           {selectedVariant && isValidVariant && (
-            <p
-              className="text-small-regular text-ui-fg-subtle"
-              data-testid="product-availability"
-            >
-              {inStock ? "In stock" : "Out of stock"}
+            <p data-testid="product-availability">
+              <span
+                className={
+                  inStock
+                    ? "inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-small-regular font-medium text-green-800"
+                    : "inline-flex items-center rounded-full bg-red-100 px-3 py-1 text-small-regular font-medium text-red-800"
+                }
+              >
+                {inStock ? "In stock" : "Out of stock"}
+              </span>
             </p>
           )}
 

@@ -18,9 +18,9 @@ export async function generateMetadata(props: {
   const [origin, regions] = await Promise.all([getSiteOrigin(), listRegions()])
 
   return {
-    title: "Medusa Next.js Starter Template",
+    title: "Inventashif Store — Budget picks under ₹500",
     description:
-      "A performant frontend ecommerce starter template with Next.js 16 and Medusa.",
+      "Budget picks under ₹500, delivered across India. Cash on Delivery available.",
     alternates: {
       canonical: `${origin}/${countryCode}`,
       languages: {

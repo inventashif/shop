@@ -12,6 +12,13 @@ const LineItemOptions = ({
   "data-testid": dataTestid,
   "data-value": dataValue,
 }: LineItemOptionsProps) => {
+  // Single-variant products carry a placeholder title ("Default" or
+  // "Standard") that means nothing to a customer, so show nothing. Real
+  // choices (sizes like Single / Double / Queen) still show.
+  if (!variant?.title || variant.title === "Default" || variant.title === "Standard") {
+    return null
+  }
+
   return (
     <Text
       data-testid={dataTestid}

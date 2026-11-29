@@ -10,7 +10,7 @@ import Divider from "@modules/common/components/divider"
 import MedusaRadio from "@modules/common/components/radio"
 import { Button, clx, Heading, Text } from "@modules/common/components/ui"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 const PICKUP_OPTION_ON = "__PICKUP_ON"
 const PICKUP_OPTION_OFF = "__PICKUP_OFF"
@@ -62,6 +62,7 @@ const Shipping: React.FC<ShippingProps> = ({
   const [shippingMethodId, setShippingMethodId] = useState<string | null>(
     cart.shipping_methods?.at(-1)?.shipping_option_id || null
   )
+  const autoSelectedShippingRef = useRef(false)
 
   const searchParams = useSearchParams()
   const router = useRouter()
@@ -151,6 +152,23 @@ const Shipping: React.FC<ShippingProps> = ({
     setError(null)
   }, [isOpen])
 
+  // When there is only one delivery option, select it automatically so the
+  // customer never faces a disabled "Continue to payment" button for a
+  // choice that is already made for them.
+  const handleSetShippingMethodRef = useRef(handleSetShippingMethod)
+  handleSetShippingMethodRef.current = handleSetShippingMethod
+  useEffect(() => {
+    if (
+      isOpen &&
+      !shippingMethodId &&
+      !autoSelectedShippingRef.current &&
+      _shippingMethods?.length === 1
+    ) {
+      autoSelectedShippingRef.current = true
+      handleSetShippingMethodRef.current(_shippingMethods[0].id, "shipping")
+    }
+  }, [isOpen, shippingMethodId, _shippingMethods])
+
   return (
     <div className="bg-white">
       <div className="flex flex-row items-center justify-between mb-6">
@@ -192,7 +210,7 @@ const Shipping: React.FC<ShippingProps> = ({
                 Shipping method
               </span>
               <span className="mb-4 text-ui-fg-muted txt-medium">
-                How would you like you order delivered
+                How would you like your order delivered
               </span>
             </div>
             <div data-testid="delivery-options-container">

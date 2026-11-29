@@ -1,9 +1,9 @@
-import { listCategories } from "@lib/data/categories";
-import { listCollections } from "@lib/data/collections";
-import { Text, clx } from "@modules/common/components/ui";
+import { listCategories } from "@lib/data/categories"
+import { listCollections } from "@lib/data/collections"
+import { Text, clx } from "@modules/common/components/ui"
+import Image from "next/image"
 
-import LocalizedClientLink from "@modules/common/components/localized-client-link";
-import MedusaCTA from "@modules/layout/components/medusa-cta";
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export default async function Footer() {
   const [{ collections }, productCategories] = await Promise.all([
@@ -17,14 +17,38 @@ export default async function Footer() {
   return (
     <footer className="border-t border-ui-border-base w-full">
       <div className="content-container flex flex-col w-full">
-        <div className="flex flex-col gap-y-6 xsmall:flex-row items-start justify-between py-40">
+        <div className="flex flex-col gap-y-6 xsmall:flex-row items-start justify-between py-12">
           <div>
-            <LocalizedClientLink
-              href="/"
-              className="txt-compact-xlarge-plus text-ui-fg-subtle hover:text-ui-fg-base uppercase"
-            >
-              Medusa Store
+            <LocalizedClientLink href="/" aria-label="Inventashif Store">
+              <Image
+                src="/inventashif-logo.png"
+                alt="Inventashif Store"
+                width={180}
+                height={60}
+                className="h-10 w-auto"
+              />
             </LocalizedClientLink>
+            <Text className="txt-small text-ui-fg-subtle mt-4 max-w-xs">
+              Budget picks under ₹500, delivered across India. Cash on
+              Delivery available.
+            </Text>
+            <Text className="txt-small text-ui-fg-subtle mt-3 max-w-xs">
+              <a
+                href="mailto:inventashif@gmail.com"
+                className="hover:text-ui-fg-base"
+              >
+                inventashif@gmail.com
+              </a>
+              {" · "}
+              <a
+                href="https://www.instagram.com/inventashif"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-ui-fg-base"
+              >
+                @inventashif on Instagram
+              </a>
+            </Text>
           </div>
           <div className="text-small-regular gap-10 md:gap-x-16 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4">
             {productCategories && productCategories?.length > 0 && (
@@ -167,47 +191,46 @@ export default async function Footer() {
               </ul>
             </div>
             <div className="flex flex-col gap-y-2">
-              <span className="txt-small-plus txt-ui-fg-base">Medusa</span>
+              <span className="txt-small-plus txt-ui-fg-base">
+                Inventashif
+              </span>
               <ul className="grid grid-cols-1 gap-y-2 text-ui-fg-subtle txt-small">
                 <li>
-                  <a
-                    href="https://github.com/medusajs"
-                    target="_blank"
-                    rel="noreferrer"
+                  <LocalizedClientLink
                     className="hover:text-ui-fg-base"
+                    href="/store"
                   >
-                    GitHub
-                  </a>
+                    Shop all
+                  </LocalizedClientLink>
                 </li>
                 <li>
-                  <a
-                    href="https://docs.medusajs.com"
-                    target="_blank"
-                    rel="noreferrer"
+                  <LocalizedClientLink
                     className="hover:text-ui-fg-base"
+                    href="/search"
                   >
-                    Documentation
-                  </a>
+                    Search
+                  </LocalizedClientLink>
                 </li>
                 <li>
-                  <a
-                    href="https://github.com/medusajs/dtc-starter"
-                    target="_blank"
-                    rel="noreferrer"
+                  <LocalizedClientLink
                     className="hover:text-ui-fg-base"
+                    href="/contact"
                   >
-                    Source code
-                  </a>
+                    Contact
+                  </LocalizedClientLink>
                 </li>
               </ul>
             </div>
           </div>
         </div>
-        <div className="flex w-full mb-16 justify-between text-ui-fg-muted">
+        <div className="flex w-full mb-10 justify-between text-ui-fg-muted">
           <Text className="txt-compact-small">
-            © {new Date().getFullYear()} Medusa Store. All rights reserved.
+            © {new Date().getFullYear()} Inventashif Store. All rights
+            reserved.
           </Text>
-          <MedusaCTA />
+          <Text className="txt-compact-small">
+            Cash on Delivery · Free shipping · 7-day returns
+          </Text>
         </div>
       </div>
     </footer>
