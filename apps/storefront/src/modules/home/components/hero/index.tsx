@@ -1,42 +1,39 @@
 import Image from "next/image"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { Button, Heading } from "@modules/common/components/ui"
 
 const Hero = () => {
   return (
-    <div className="relative h-[52vh] min-h-[420px] w-full border-b border-ui-border-base overflow-hidden">
-      <Image
-        src="/hero-banner.webp"
-        alt="Budget picks under ₹500 — phone covers, beauty, fashion, jewellery and home essentials"
-        fill
-        priority
-        className="object-cover object-center"
-      />
-      <div className="absolute inset-0 bg-white/70" />
-      <div className="absolute inset-0 z-10 flex flex-col justify-center items-center text-center px-6 small:p-32 gap-6">
-        <span>
-          <Heading
-            level="h1"
-            className="text-3xl leading-10 text-ui-fg-base font-normal"
-          >
+    <section aria-labelledby="shop-hero-title" className="bg-[#fbf5ee] text-[#43253d]">
+      <div className="relative isolate overflow-hidden">
+        <Image
+          src="/hero-banner.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-40 small:opacity-100"
+        />
+        <div className="relative mx-auto flex max-w-xl flex-col items-center px-6 py-16 text-center small:py-24">
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em]">
             Inventashif Store
-          </Heading>
-          <Heading
-            level="h2"
-            className="text-3xl leading-10 text-ui-fg-subtle font-normal"
-          >
-            Budget picks under ₹500 — delivered across India.
-          </Heading>
-        </span>
-        <p className="text-ui-fg-subtle text-base">
-          Cash on Delivery available · Free shipping · Ships in 2–3 working
-          days
-        </p>
-        <LocalizedClientLink href="/store">
-          <Button variant="primary">Shop now</Button>
-        </LocalizedClientLink>
+          </p>
+          <h1 id="shop-hero-title" className="font-serif text-5xl leading-none tracking-tight small:text-7xl">
+            Everyday finds.<br /><em>Under ₹500.</em>
+          </h1>
+          <p className="my-6 max-w-xs text-base">
+            Beauty, fashion and little things for home, delivered across India.
+          </p>
+          <LocalizedClientLink href="/store" className="rounded-full bg-[#43253d] px-7 py-3 font-semibold text-white hover:bg-[#613552] focus-visible:outline-offset-4">
+            Shop the collection <span aria-hidden="true">→</span>
+          </LocalizedClientLink>
+        </div>
       </div>
-    </div>
+      <ul aria-label="Delivery information" className="flex flex-wrap justify-center gap-x-6 gap-y-1 bg-[#43253d] px-4 py-3 text-center text-xs font-medium text-white">
+        <li>Cash on Delivery</li>
+        <li>Free shipping</li>
+        <li>Ships in 2–3 working days</li>
+      </ul>
+    </section>
   )
 }
 

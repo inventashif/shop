@@ -81,11 +81,11 @@ const StoreHits = ({ hitsPerPage, currencyCode }: StoreHitsProps) => {
               <li key={hit.objectID}>
                 <LocalizedClientLink
                   href={`/products/${hit.handle}`}
-                  className="group"
+                  className="shop-card group"
                 >
                   <div data-testid="product-wrapper">
                     <Thumbnail thumbnail={hit.thumbnail} size="full" />
-                    <div className="flex flex-col mt-4 gap-1">
+                    <div className="flex flex-col px-1 pt-3 pb-2 gap-1">
                       <Text
                         className="text-ui-fg-subtle line-clamp-2"
                         data-testid="product-title"

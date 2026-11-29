@@ -50,6 +50,17 @@
 }
 
 @layer components {
+  .shop-card {
+    @apply block h-full rounded-2xl border bg-white p-2 small:p-3;
+    border-color: #e6dcd8;
+  }
+
+  .shop-card:hover,
+  .shop-card:focus-visible {
+    border-color: #996c86;
+    box-shadow: 0 4px 16px rgba(67, 37, 61, 0.08);
+  }
+
   .content-container {
     @apply max-w-[1440px] w-full mx-auto px-6;
   }

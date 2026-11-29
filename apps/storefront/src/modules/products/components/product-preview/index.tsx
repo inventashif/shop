@@ -28,7 +28,7 @@ export default async function ProductPreview({
   })
 
   return (
-    <LocalizedClientLink href={`/products/${product.handle}`} className="group">
+    <LocalizedClientLink href={`/products/${product.handle}`} className="shop-card group">
       <div data-testid="product-wrapper">
         <Thumbnail
           thumbnail={product.thumbnail}
@@ -37,7 +37,7 @@ export default async function ProductPreview({
           size="full"
           isFeatured={isFeatured}
         />
-        <div className="flex flex-col mt-4 gap-1">
+        <div className="flex flex-col px-1 pt-3 pb-2 gap-1">
           <Text
             className="text-ui-fg-subtle line-clamp-2"
             data-testid="product-title"
